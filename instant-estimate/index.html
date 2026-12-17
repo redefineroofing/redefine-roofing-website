@@ -121,6 +121,18 @@
 }
 </script>
   <style>
+    /* Estimator-first layout: compact header so the estimator is visible without scrolling */
+    .estimator-page .page-hero { padding: calc(var(--nav-h) + 14px) 0 14px; }
+    .estimator-page .page-hero .section-label { display: none; }
+    .estimator-page .breadcrumbs { margin-bottom: 6px; }
+    .estimator-hero-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 6px; }
+    .estimator-page .page-hero h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); max-width: none; margin: 0; }
+    .estimator-page .page-hero-sub { max-width: none; margin-bottom: 0; font-size: 1rem; line-height: 1.6; }
+    .estimator-page .page-hero-actions .btn { padding: 10px 20px; font-size: .8rem; }
+    .estimator-page .page-body { padding-top: 12px; }
+    .estimator-embed { position: relative; }
+    .estimator-embed::before { content: "Loading your estimator\2026"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: .95rem; font-weight: 600; color: var(--text-light); }
+    .estimator-embed iframe { position: relative; }
     .estimator-embed { max-width: 940px; margin: 0 auto 26px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); background: #fff; }
     .estimator-embed iframe { display: block; width: 100%; height: 820px; border: 0; }
     @media (max-width: 640px) { .estimator-embed iframe { height: 920px; } }
@@ -135,7 +147,7 @@
     @media (max-width: 640px) { .estimator-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body class="inner-page">
+<body class="inner-page estimator-page">
 
   <header id="navbar" class="navbar">
     <div class="container nav-inner">
@@ -226,11 +238,13 @@
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>Free Instant Estimate</span></nav>
       <span class="section-label light">Free Instant Estimate</span>
-      <h1>Get Your Free Instant Roof Estimate</h1>
-      <p class="page-hero-sub">See your roof price in minutes — no in-home visit, no pushy salesperson. Just enter your address below. Serving homeowners across Tampa Bay.</p>
-      <div class="page-hero-actions">
-        <a href="tel:+18135909050" class="btn btn-primary btn-lg"><i class="fa-solid fa-phone"></i> Prefer to Talk? (813) 590-9050</a>
+      <div class="estimator-hero-row">
+        <h1>Get Your Free Instant Roof Estimate</h1>
+        <div class="page-hero-actions">
+          <a href="tel:+18135909050" class="btn btn-primary btn-lg"><i class="fa-solid fa-phone"></i> Prefer to Talk? (813) 590-9050</a>
+        </div>
       </div>
+      <p class="page-hero-sub">See your roof price in minutes — no in-home visit, no pushy salesperson. Just enter your address below. Serving homeowners across Tampa Bay.</p>
     </div>
   </section>
 
@@ -287,7 +301,7 @@
     var iframe = document.getElementById('estimatorFrame');
     if (!iframe) return;
     function loadEst() { if (iframe.dataset.src && !iframe.getAttribute('src')) iframe.src = iframe.dataset.src; }
-    if (document.readyState === 'complete') loadEst(); else window.addEventListener('load', loadEst);
+    requestAnimationFrame(loadEst);
     var fired = false;
     window.addEventListener('blur', function () {
       if (!fired && document.activeElement === iframe) { fired = true; if (typeof oaiqLead === 'function') oaiqLead(50); }
